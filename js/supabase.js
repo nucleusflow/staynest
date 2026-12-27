@@ -32,7 +32,6 @@
     !SUPABASE_CONFIG.url.includes('YOUR_SUPABASE') &&
     !SUPABASE_CONFIG.anonKey.includes('YOUR_SUPABASE') &&
     !SUPABASE_CONFIG.anonKey.includes('PASTE_') &&
-    SUPABASE_CONFIG.anonKey.length > 100 && // Ensure key is long enough
     typeof window.supabase !== 'undefined';
 
   const client = isConfigured
