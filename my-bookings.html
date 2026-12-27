@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Bookings — STAYNEST</title>
+    <meta name="description" content="Track your upcoming, past, and cancelled STAYNEST hotel bookings." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-mark">STAYNEST</a>
+        <nav class="main-nav" aria-label="Primary navigation">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="hotels.html" class="nav-link">Explore Hotels</a>
+          <a href="my-bookings.html" class="nav-link">My Bookings</a>
+          <a href="index.html#why-staynest" class="nav-link">About</a>
+        </nav>
+        <div class="header-actions" data-auth-actions></div>
+        <button type="button" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="mobile-nav-drawer" aria-label="Mobile navigation">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="hotels.html" class="nav-link">Explore Hotels</a>
+      <a href="my-bookings.html" class="nav-link">My Bookings</a>
+      <div class="mobile-drawer-actions" data-mobile-auth></div>
+    </div>
+
+    <main>
+      <section class="page-banner">
+        <div class="container">
+          <h1>My bookings</h1>
+          <p>Review your reservation references, travel dates, amounts, and booking status. Cancel eligible upcoming stays anytime.</p>
+        </div>
+      </section>
+
+      <div class="container" style="padding-top: 32px; padding-bottom: 72px;">
+        <div id="bookingsAlert" aria-live="polite"></div>
+
+        <div class="segmented-bar" role="tablist" aria-label="Filter bookings by status">
+          <button type="button" class="segmented-btn active" data-booking-tab="all" role="tab">All Bookings</button>
+          <button type="button" class="segmented-btn" data-booking-tab="upcoming" role="tab">Upcoming</button>
+          <button type="button" class="segmented-btn" data-booking-tab="past" role="tab">Past</button>
+          <button type="button" class="segmented-btn" data-booking-tab="cancelled" role="tab">Cancelled</button>
+        </div>
+
+        <div id="myBookingsList" class="bookings-list">
+          <div class="empty-state">
+            <p style="margin: 0;">Loading your bookings...</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+    <script src="js/validation.js" defer></script>
+    <script src="js/supabase.js" defer></script>
+    <script src="js/auth.js" defer></script>
+    <script src="js/dashboard.js" defer></script>
+  </body>
+</html>

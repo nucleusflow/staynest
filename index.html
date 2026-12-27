@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>STAYNEST — Find your stay. Feel at home.</title>
+    <meta name="description" content="STAYNEST is an Indian hotel booking web application built with HTML5, CSS3, Vanilla JavaScript, Supabase, and Vercel." />
+    <meta property="og:title" content="STAYNEST — Find your stay. Feel at home." />
+    <meta property="og:description" content="Discover curated heritage havelis, coastal villas, mountain lodges, and boutique city hotels across India." />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-mark">STAYNEST</a>
+
+        <nav class="main-nav" aria-label="Primary navigation">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="hotels.html" class="nav-link">Explore Hotels</a>
+          <a href="my-bookings.html" class="nav-link">My Bookings</a>
+          <a href="#why-staynest" class="nav-link">About</a>
+        </nav>
+
+        <div class="header-actions" data-auth-actions>
+          <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+          <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+        </div>
+
+        <button type="button" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="mobile-nav-drawer" aria-label="Mobile navigation">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="hotels.html" class="nav-link">Explore Hotels</a>
+      <a href="my-bookings.html" class="nav-link">My Bookings</a>
+      <a href="#why-staynest" class="nav-link">About</a>
+      <div class="mobile-drawer-actions" data-mobile-auth>
+        <a href="login.html" class="btn btn-secondary btn-block">Login</a>
+        <a href="signup.html" class="btn btn-primary btn-block">Sign Up</a>
+      </div>
+    </div>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero">
+        <img
+          src="assets/images/hero-heritage.jpg"
+          alt="Sunlit Indian heritage courtyard hotel with reflecting pool and carved sandstone arches"
+          class="hero-bg"
+        />
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="container hero-content">
+          <div class="hero-copy">
+            <div class="hero-kicker">Curated stays across India</div>
+            <h1 class="hero-title">Your next stay starts here.</h1>
+            <p class="hero-subtitle">
+              Discover quiet heritage havelis, coastal villas, mountain lodges, and boutique city hotels with transparent pricing and instant booking confirmation.
+            </p>
+          </div>
+
+          <form id="heroSearchForm" class="search-bar" novalidate>
+            <div class="search-field">
+              <label for="searchCity">Destination</label>
+              <input
+                type="text"
+                id="searchCity"
+                name="city"
+                placeholder="Jaipur, Goa, Kochi, Manali..."
+                list="indianCitiesList"
+                autocomplete="off"
+              />
+              <datalist id="indianCitiesList">
+                <option value="Bengaluru"></option>
+                <option value="Goa"></option>
+                <option value="Mumbai"></option>
+                <option value="Delhi"></option>
+                <option value="Jaipur"></option>
+                <option value="Kochi"></option>
+                <option value="Hyderabad"></option>
+                <option value="Manali"></option>
+              </datalist>
+            </div>
+            <div class="search-field">
+              <label for="searchCheckIn">Check-in</label>
+              <input type="date" id="searchCheckIn" name="checkIn" required />
+            </div>
+            <div class="search-field">
+              <label for="searchCheckOut">Check-out</label>
+              <input type="date" id="searchCheckOut" name="checkOut" required />
+            </div>
+            <div class="search-field">
+              <label for="searchGuests">Guests</label>
+              <select id="searchGuests" name="guests">
+                <option value="1">1 guest</option>
+                <option value="2" selected>2 guests</option>
+                <option value="3">3 guests</option>
+                <option value="4">4 guests</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Search Hotels</button>
+          </form>
+          <p id="heroSearchError" style="color: #ffe2e0; font-size: 0.875rem; margin-top: 10px; min-height: 1.2em;" role="alert"></p>
+        </div>
+      </section>
+
+      <!-- Featured Destinations -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Featured destinations in India</h2>
+              <p class="section-subtitle">
+                From sandstone courtyards in Rajasthan to peaceful backwaters in Kerala, choose the region that fits your next journey.
+              </p>
+            </div>
+            <a href="hotels.html" class="section-link">Explore all cities &rarr;</a>
+          </div>
+
+          <div class="destinations-grid">
+            <a href="hotels.html?city=Jaipur" class="destination-card">
+              <img src="assets/images/hotel-jaipur.jpg" alt="Jaipur heritage courtyard hotel" loading="lazy" />
+              <div class="destination-overlay">
+                <span class="destination-name">Jaipur</span>
+                <span class="destination-meta">Rajasthan &middot; Heritage Havelis</span>
+              </div>
+            </a>
+
+            <a href="hotels.html?city=Goa" class="destination-card">
+              <img src="assets/images/hotel-goa.jpg" alt="Goa boutique coastal villa and pool" loading="lazy" />
+              <div class="destination-overlay">
+                <span class="destination-name">Goa</span>
+                <span class="destination-meta">Coast &middot; Boutique Villas</span>
+              </div>
+            </a>
+
+            <a href="hotels.html?city=Kochi" class="destination-card">
+              <img src="assets/images/hotel-kochi.jpg" alt="Kochi Kerala backwater timber veranda" loading="lazy" />
+              <div class="destination-overlay">
+                <span class="destination-name">Kochi</span>
+                <span class="destination-meta">Kerala &middot; Backwater Retreats</span>
+              </div>
+            </a>
+
+            <a href="hotels.html?city=Manali" class="destination-card">
+              <img src="assets/images/hotel-manali.jpg" alt="Manali Himalayan cedar lodge at dusk" loading="lazy" />
+              <div class="destination-overlay">
+                <span class="destination-name">Manali</span>
+                <span class="destination-meta">Himachal &middot; Mountain Lodges</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="destination-strip" aria-label="More destinations">
+            <a href="hotels.html?city=Bengaluru" class="destination-tile">
+              <div><strong>Bengaluru</strong><span>Karnataka</span></div>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="hotels.html?city=Mumbai" class="destination-tile">
+              <div><strong>Mumbai</strong><span>Maharashtra</span></div>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="hotels.html?city=Delhi" class="destination-tile">
+              <div><strong>Delhi</strong><span>NCR</span></div>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="hotels.html?city=Hyderabad" class="destination-tile">
+              <div><strong>Hyderabad</strong><span>Telangana</span></div>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Popular Hotels -->
+      <section class="section section-cream">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Popular stays (sample listings)</h2>
+              <p class="section-subtitle">
+                Handpicked demonstration properties showcasing room types, pricing, amenities, and live availability checks.
+              </p>
+            </div>
+            <a href="hotels.html" class="section-link">View all hotels &rarr;</a>
+          </div>
+
+          <div id="popularHotelsGrid" class="hotels-grid">
+            <div class="empty-state" style="grid-column: 1 / -1;">
+              <p style="margin: 0;">Loading curated stays...</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why Choose STAYNEST -->
+      <section class="section" id="why-staynest">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Why choose STAYNEST</h2>
+              <p class="section-subtitle">
+                Find your stay. Feel at home. Designed for clarity from search to checkout.
+              </p>
+            </div>
+          </div>
+
+          <div class="features-grid">
+            <div class="feature-item">
+              <div class="feature-num">01</div>
+              <h3>Atomic room availability</h3>
+              <p>
+                Every reservation validates overlapping dates and remaining room inventory inside a PostgreSQL transaction so two guests never book the last room twice.
+              </p>
+            </div>
+            <div class="feature-item">
+              <div class="feature-num">02</div>
+              <h3>Transparent nightly pricing</h3>
+              <p>
+                Totals are computed directly from the selected room rate and number of nights—with zero hidden booking fees or misleading countdown timers.
+              </p>
+            </div>
+            <div class="feature-item">
+              <div class="feature-num">03</div>
+              <h3>Role-protected accounts</h3>
+              <p>
+                Supabase Row Level Security keeps guest profiles and bookings private while reserving hotel and inventory management strictly for authorised administrators.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Customer Testimonials (Sample Content) -->
+      <section class="section section-cream">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Guest stories (sample reviews)</h2>
+              <p class="section-subtitle">
+                Illustrative sample testimonials included for academic demonstration.
+              </p>
+            </div>
+          </div>
+
+          <div class="testimonials-grid">
+            <article class="testimonial-card">
+              <p class="testimonial-quote">
+                &ldquo;Booking our Jaipur weekend took less than two minutes. The sandstone courtyard looked exactly like the photographs and check-in was effortless.&rdquo;
+              </p>
+              <div class="testimonial-author">
+                <strong>Ananya Sharma</strong>
+                <span>Sample Guest &middot; Bengaluru</span>
+              </div>
+            </article>
+
+            <article class="testimonial-card">
+              <p class="testimonial-quote">
+                &ldquo;Finally a hotel booking flow without visual clutter. Seeing room capacity and total stay cost before confirming gave our family complete confidence.&rdquo;
+              </p>
+              <div class="testimonial-author">
+                <strong>Rohan Kulkarni</strong>
+                <span>Sample Guest &middot; Pune</span>
+              </div>
+            </article>
+
+            <article class="testimonial-card">
+              <p class="testimonial-quote">
+                &ldquo;We stayed in Fort Kochi for three nights and could view our receipt and reservation status anytime inside My Bookings.&rdquo;
+              </p>
+              <div class="testimonial-author">
+                <strong>Meera Nair</strong>
+                <span>Sample Guest &middot; Chennai</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">STAYNEST</div>
+            <p class="footer-tagline">
+              Find your stay. Feel at home. A responsive Indian hotel booking web application built for academic demonstration.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="hotels.html">Explore Hotels</a></li>
+              <li><a href="booking.html">Book a Stay</a></li>
+              <li><a href="my-bookings.html">My Bookings</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Destinations</h4>
+            <ul>
+              <li><a href="hotels.html?city=Jaipur">Jaipur</a></li>
+              <li><a href="hotels.html?city=Goa">Goa</a></li>
+              <li><a href="hotels.html?city=Kochi">Kochi</a></li>
+              <li><a href="hotels.html?city=Manali">Manali</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Account &amp; Admin</h4>
+            <ul>
+              <li><a href="login.html">Login</a></li>
+              <li><a href="signup.html">Create Account</a></li>
+              <li><a href="profile.html">Guest Profile</a></li>
+              <li><a href="admin/dashboard.html">Admin Console</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 STAYNEST &middot; BCA 5th Semester Academic Project</span>
+          <span>hello@staynest.demo &middot; +91 80 4123 8900</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Supabase JS v2 CDN (loaded when configuring live Supabase) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+    <script src="js/validation.js" defer></script>
+    <script src="js/supabase.js" defer></script>
+    <script src="js/auth.js" defer></script>
+    <script src="js/hotels.js" defer></script>
+  </body>
+</html>

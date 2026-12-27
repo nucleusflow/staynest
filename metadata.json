@@ -1,0 +1,6 @@
+{
+  "name": "STAYNEST",
+  "description": "Find your stay. Feel at home. A responsive Indian hotel booking web application built with HTML5, CSS3, Vanilla JavaScript, Supabase, and Vercel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

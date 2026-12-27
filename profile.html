@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Profile — STAYNEST</title>
+    <meta name="description" content="Update your STAYNEST account details and review your travel summary." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-mark">STAYNEST</a>
+        <nav class="main-nav" aria-label="Primary navigation">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="hotels.html" class="nav-link">Explore Hotels</a>
+          <a href="my-bookings.html" class="nav-link">My Bookings</a>
+          <a href="index.html#why-staynest" class="nav-link">About</a>
+        </nav>
+        <div class="header-actions" data-auth-actions></div>
+        <button type="button" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="mobile-nav-drawer" aria-label="Mobile navigation">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="hotels.html" class="nav-link">Explore Hotels</a>
+      <a href="my-bookings.html" class="nav-link">My Bookings</a>
+      <div class="mobile-drawer-actions" data-mobile-auth></div>
+    </div>
+
+    <main>
+      <section class="page-banner">
+        <div class="container">
+          <h1>Guest profile</h1>
+          <p>Update your contact information and view a summary of your STAYNEST reservations.</p>
+        </div>
+      </section>
+
+      <div class="container booking-layout" style="padding-top: 36px;">
+        <div class="panel-card">
+          <h2>Personal details</h2>
+          <div id="profileAlert" aria-live="polite"></div>
+
+          <form id="profileForm" novalidate>
+            <div class="form-group">
+              <label for="fullName">Full name</label>
+              <input type="text" id="fullName" name="fullName" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" class="form-control" readonly style="opacity: 0.72;" />
+              <span class="field-hint">Email address is managed by Supabase Auth and cannot be edited here.</span>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone number</label>
+              <input type="tel" id="phone" name="phone" class="form-control" placeholder="+91 98200 11223" />
+            </div>
+            <div class="form-group">
+              <span style="display:block;font-size:0.875rem;font-weight:500;margin-bottom:4px;">Account role</span>
+              <span id="profileRoleText" style="color: var(--ink-secondary); font-size: 0.9375rem;">Guest Member</span>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </form>
+        </div>
+
+        <aside class="panel-card">
+          <h2>Booking summary</h2>
+          <div id="profileStats">
+            <div class="summary-row"><span>Upcoming Stays</span><strong class="mono">0</strong></div>
+            <div class="summary-row"><span>Past Stays</span><strong class="mono">0</strong></div>
+            <div class="summary-row" style="border-bottom: 0;"><span>Cancelled Bookings</span><strong class="mono">0</strong></div>
+          </div>
+          <a href="my-bookings.html" class="btn btn-secondary btn-block" style="margin-top: 20px;">Manage My Bookings</a>
+        </aside>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+    <script src="js/validation.js" defer></script>
+    <script src="js/supabase.js" defer></script>
+    <script src="js/auth.js" defer></script>
+    <script src="js/dashboard.js" defer></script>
+  </body>
+</html>
