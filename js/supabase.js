@@ -16,7 +16,7 @@
     url: 'https://xcfrnycqjwvekpiyfnfpe.supabase.co',
     // ⚠️ IMPORTANT: Your previous key looked too short (49 chars). 
     // A real key is ~150+ chars. Please copy the FULL key from Supabase Dashboard > Settings > API.
-    anonKey: 'PASTE_YOUR_FULL_LONG_KEY_HERE', 
+    anonKey: 'sb_publishable_bvGFci6MomoOdreQy5CarQ_hSrw5-jJ', 
   };
 
   // Debug log to check connection in browser console (F12)
