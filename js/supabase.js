@@ -1,29 +1,22 @@
 /**
  * STAYNEST — Supabase Client & Academic Demo Setup Adapter
- *
- * SETUP INSTRUCTIONS:
- * 1. Create a free Supabase project at https://supabase.com
- * 2. Run /supabase/schema.sql inside Supabase SQL Editor.
- * 3. Paste your Project URL and anon (publishable) key below.
- *    NEVER paste your service_role key in browser code.
  */
 
 (function (window) {
   'use strict';
 
-  // ✅ CONFIGURATION: Paste your full keys here
+  // ✅ CONFIGURATION — use the COPY button in Supabase for the key (do NOT type it)
   const SUPABASE_CONFIG = {
     url: 'https://xcfrnycqjwvekpiyfnfpe.supabase.co',
-    // ⚠️ IMPORTANT: Your previous key looked too short (49 chars). 
-    // A real key is ~150+ chars. Please copy the FULL key from Supabase Dashboard > Settings > API.
-    anonKey: 'sb_publishable_bvGFci6MomoOdreQy5CarQ_hSrw5-jJ', 
+    anonKey: 'PASTE_FULL_PUBLISHABLE_KEY_HERE', // 👈 click 📋 in Supabase > Settings > API, paste between the quotes
   };
 
-  // Debug log to check connection in browser console (F12)
+  // Debug log — check this in the browser console (F12)
   console.log('🔍 Supabase Debug:', {
     url: SUPABASE_CONFIG.url,
-    keyLength: SUPABASE_CONFIG.anonKey.length,
-    isPlaceholder: SUPABASE_CONFIG.anonKey.includes('PASTE_') || SUPABASE_CONFIG.anonKey.length < 100
+    keyLength: SUPABASE_CONFIG.anonKey.length,        // real key is LONGER than 49
+    keyStart: SUPABASE_CONFIG.anonKey.slice(0, 16),   // must read: sb_publishable_bv6F...
+    looksLikePlaceholder: SUPABASE_CONFIG.anonKey.includes('PASTE_'),
   });
 
   const isConfigured =
@@ -38,7 +31,6 @@
     ? window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey)
     : null;
 
-  // Resolve image prefix correctly whether loaded from root or /admin/*
   const isInAdminDir = window.location.pathname.includes('/admin/');
   const BASE = isInAdminDir ? '../' : '';
 
@@ -51,177 +43,16 @@
     session: 'staynest_demo_session_v1',
   };
 
-  /** Sample Hotels across 8 Indian cities (clearly labelled as sample data). */
   function seedHotels() {
     return [
-      {
-        id: '11111111-1111-4111-8111-111111111101',
-        name: 'The Rajwada Courtyard',
-        city: 'Jaipur',
-        state: 'Rajasthan',
-        address: '14 Civil Lines Road, Near Statue Circle, Jaipur 302006',
-        description:
-          'A restored nineteenth-century sandstone haveli offering quiet marble courtyards, carved jharokha balconies, regional Rajasthani dining, and tranquil evening lantern hospitality minutes from the Pink City.',
-        star_rating: 5,
-        guest_rating: 4.9,
-        main_image: 'assets/images/hotel-jaipur.jpg',
-        gallery_images: [
-          'assets/images/hotel-jaipur.jpg',
-          'assets/images/hero-heritage.jpg',
-          'assets/images/room-suite.jpg',
-        ],
-        amenities: ['Wi-Fi', 'Swimming Pool', 'Restaurant', 'Parking', 'Air Conditioning', 'Spa'],
-        check_in_time: '2:00 PM',
-        check_out_time: '11:00 AM',
-        is_featured: true,
-      },
-      {
-        id: '11111111-1111-4111-8111-111111111102',
-        name: 'Casa Solara Coast',
-        city: 'Goa',
-        state: 'Goa',
-        address: '42 Benaulim Beach Lane, South Goa 403716',
-        description:
-          'An understated Indo-Portuguese coastal villa lined with coconut palms, limewashed verandas, and a calm turquoise lap pool a short stroll from the quiet sands of South Goa.',
-        star_rating: 4.5,
-        guest_rating: 4.8,
-        main_image: 'assets/images/hotel-goa.jpg',
-        gallery_images: [
-          'assets/images/hotel-goa.jpg',
-          'assets/images/room-suite.jpg',
-          'assets/images/hero-heritage.jpg',
-        ],
-        amenities: ['Wi-Fi', 'Swimming Pool', 'Restaurant', 'Parking', 'Air Conditioning', 'Beach Access'],
-        check_in_time: '2:00 PM',
-        check_out_time: '11:00 AM',
-        is_featured: true,
-      },
-      {
-        id: '11111111-1111-4111-8111-111111111103',
-        name: 'Vembanad Veranda House',
-        city: 'Kochi',
-        state: 'Kerala',
-        address: '7 Fort Kochi Waterfront, Ernakulam, Kochi 682001',
-        description:
-          'Polished dark teak pavilions overlooking glassy backwaters and lush palms. Wake to gentle river breezes, traditional Kerala breakfast, and calm sunset boat charters.',
-        star_rating: 4.5,
-        guest_rating: 4.8,
-        main_image: 'assets/images/hotel-kochi.jpg',
-        gallery_images: [
-          'assets/images/hotel-kochi.jpg',
-          'assets/images/room-suite.jpg',
-          'assets/images/hotel-goa.jpg',
-        ],
-        amenities: ['Wi-Fi', 'Restaurant', 'Parking', 'Air Conditioning', 'Waterfront Deck', 'Ayurveda'],
-        check_in_time: '1:00 PM',
-        check_out_time: '11:00 AM',
-        is_featured: true,
-      },
-      {
-        id: '11111111-1111-4111-8111-111111111104',
-        name: 'Deodar Ridge Lodge',
-        city: 'Manali',
-        state: 'Himachal Pradesh',
-        address: 'Upper Old Manali Road, Near Manu Temple, Manali 175131',
-        description:
-          'A warm stone and cedar mountain retreat framed by misty Himalayan pines and snow-dusted peaks. Designed for slow mornings, hearthside reading, and alpine trail walks.',
-        star_rating: 4,
-        guest_rating: 4.7,
-        main_image: 'assets/images/hotel-manali.jpg',
-        gallery_images: [
-          'assets/images/hotel-manali.jpg',
-          'assets/images/room-suite.jpg',
-          'assets/images/hero-heritage.jpg',
-        ],
-        amenities: ['Wi-Fi', 'Restaurant', 'Parking', 'Fireplace', 'Mountain View', 'Room Heating'],
-        check_in_time: '2:00 PM',
-        check_out_time: '11:00 AM',
-        is_featured: true,
-      },
-      {
-        id: '11111111-1111-4111-8111-111111111105',
-        name: 'The Banyan House',
-        city: 'Bengaluru',
-        state: 'Karnataka',
-        address: '18 Lavelle Road, Shanthala Nagar, Bengaluru 560001',
-        description:
-          'A calm urban sanctuary tucked under century-old rain trees in central Bengaluru. Tailored for business and leisure travellers seeking bright minimalist rooms and specialty filter coffee.',
-        star_rating: 4.5,
-        guest_rating: 4.6,
-        main_image: 'assets/images/room-suite.jpg',
-        gallery_images: [
-          'assets/images/room-suite.jpg',
-          'assets/images/hero-heritage.jpg',
-          'assets/images/hotel-kochi.jpg',
-        ],
-        amenities: ['Wi-Fi', 'Restaurant', 'Parking', 'Air Conditioning', 'Work Lounge', 'Fitness Studio'],
-        check_in_time: '2:00 PM',
-        check_out_time: '12:00 PM',
-        is_featured: false,
-      },
-      {
-        id: '11111111-1111-4111-8111-111111111106',
-        name: 'Colaba Meridian Hotel',
-        city: 'Mumbai',
-        state: 'Maharashtra',
-        address: '29 Arthur Bunder Road, Colaba, Mumbai 400005',
-        description:
-          'A refined heritage-district hotel steps from Mumbai art galleries and the Arabian Sea promenade, blending tall shuttered windows, quiet linen interiors, and attentive concierge care.',
-        star_rating: 5,
-        guest_rating: 4.7,
-        main_image: 'assets/images/hero-heritage.jpg',
-        gallery_images: [
-          'assets/images/hero-heritage.jpg',
-          'assets/images/room-suite.jpg',
-          'assets/images/hotel-jaipur.jpg',
-        ],
-        amenities: ['Wi-Fi', 'Swimming Pool', 'Restaurant', 'Parking', 'Air Conditioning', 'Concierge'],
-        check_in_time: '2:00 PM',
-        check_out_time: '12:00 PM',
-        is_featured: true,
-      },
-      {
-        id: '11111111-1111-4111-8111-111111111107',
-        name: 'Lodhi Terrace Suites',
-        city: 'Delhi',
-        state: 'Delhi',
-        address: '62 Mehrauli Heritage Lane, New Delhi 110030',
-        description:
-          'Sun-filled contemporary suites overlooking tree-lined gardens in South Delhi. Offering serene courtyard dining, fast connectivity, and effortless access to monuments and markets.',
-        star_rating: 4,
-        guest_rating: 4.5,
-        main_image: 'assets/images/hotel-jaipur.jpg',
-        gallery_images: [
-          'assets/images/hotel-jaipur.jpg',
-          'assets/images/room-suite.jpg',
-          'assets/images/hero-heritage.jpg',
-        ],
-        amenities: ['Wi-Fi', 'Restaurant', 'Parking', 'Air Conditioning', 'Garden Terrace'],
-        check_in_time: '2:00 PM',
-        check_out_time: '11:00 AM',
-        is_featured: false,
-      },
-      {
-        id: '11111111-1111-4111-8111-111111111108',
-        name: 'Golconda Courtyard Inn',
-        city: 'Hyderabad',
-        state: 'Telangana',
-        address: '88 Road No. 12, Banjara Hills, Hyderabad 500034',
-        description:
-          'A modern boutique residence rooted in Deccan craft, featuring spacious teak-panelled suites, quiet rooftop dining, and warm South Indian hospitality in the heart of Banjara Hills.',
-        star_rating: 3.5,
-        guest_rating: 4.4,
-        main_image: 'assets/images/hotel-kochi.jpg',
-        gallery_images: [
-          'assets/images/hotel-kochi.jpg',
-          'assets/images/room-suite.jpg',
-          'assets/images/hotel-goa.jpg',
-        ],
-        amenities: ['Wi-Fi', 'Restaurant', 'Parking', 'Air Conditioning', 'Airport Shuttle'],
-        check_in_time: '1:00 PM',
-        check_out_time: '11:00 AM',
-        is_featured: false,
-      },
+      { id: '11111111-1111-4111-8111-111111111101', name: 'The Rajwada Courtyard', city: 'Jaipur', state: 'Rajasthan', address: '14 Civil Lines Road, Near Statue Circle, Jaipur 302006', description: 'A restored nineteenth-century sandstone haveli offering quiet marble courtyards, carved jharokha balconies, regional Rajasthani dining, and tranquil evening lantern hospitality minutes from the Pink City.', star_rating: 5, guest_rating: 4.9, main_image: 'assets/images/hotel-jaipur.jpg', gallery_images: ['assets/images/hotel-jaipur.jpg', 'assets/images/hero-heritage.jpg', 'assets/images/room-suite.jpg'], amenities: ['Wi-Fi', 'Swimming Pool', 'Restaurant', 'Parking', 'Air Conditioning', 'Spa'], check_in_time: '2:00 PM', check_out_time: '11:00 AM', is_featured: true },
+      { id: '11111111-1111-4111-8111-111111111102', name: 'Casa Solara Coast', city: 'Goa', state: 'Goa', address: '42 Benaulim Beach Lane, South Goa 403716', description: 'An understated Indo-Portuguese coastal villa lined with coconut palms, limewashed verandas, and a calm turquoise lap pool a short stroll from the quiet sands of South Goa.', star_rating: 4.5, guest_rating: 4.8, main_image: 'assets/images/hotel-goa.jpg', gallery_images: ['assets/images/hotel-goa.jpg', 'assets/images/room-suite.jpg', 'assets/images/hero-heritage.jpg'], amenities: ['Wi-Fi', 'Swimming Pool', 'Restaurant', 'Parking', 'Air Conditioning', 'Beach Access'], check_in_time: '2:00 PM', check_out_time: '11:00 AM', is_featured: true },
+      { id: '11111111-1111-4111-8111-111111111103', name: 'Vembanad Veranda House', city: 'Kochi', state: 'Kerala', address: '7 Fort Kochi Waterfront, Ernakulam, Kochi 682001', description: 'Polished dark teak pavilions overlooking glassy backwaters and lush palms. Wake to gentle river breezes, traditional Kerala breakfast, and calm sunset boat charters.', star_rating: 4.5, guest_rating: 4.8, main_image: 'assets/images/hotel-kochi.jpg', gallery_images: ['assets/images/hotel-kochi.jpg', 'assets/images/room-suite.jpg', 'assets/images/hotel-goa.jpg'], amenities: ['Wi-Fi', 'Restaurant', 'Parking', 'Air Conditioning', 'Waterfront Deck', 'Ayurveda'], check_in_time: '1:00 PM', check_out_time: '11:00 AM', is_featured: true },
+      { id: '11111111-1111-4111-8111-111111111104', name: 'Deodar Ridge Lodge', city: 'Manali', state: 'Himachal Pradesh', address: 'Upper Old Manali Road, Near Manu Temple, Manali 175131', description: 'A warm stone and cedar mountain retreat framed by misty Himalayan pines and snow-dusted peaks. Designed for slow mornings, hearthside reading, and alpine trail walks.', star_rating: 4, guest_rating: 4.7, main_image: 'assets/images/hotel-manali.jpg', gallery_images: ['assets/images/hotel-manali.jpg', 'assets/images/room-suite.jpg', 'assets/images/hero-heritage.jpg'], amenities: ['Wi-Fi', 'Restaurant', 'Parking', 'Fireplace', 'Mountain View', 'Room Heating'], check_in_time: '2:00 PM', check_out_time: '11:00 AM', is_featured: true },
+      { id: '11111111-1111-4111-8111-111111111105', name: 'The Banyan House', city: 'Bengaluru', state: 'Karnataka', address: '18 Lavelle Road, Shanthala Nagar, Bengaluru 560001', description: 'A calm urban sanctuary tucked under century-old rain trees in central Bengaluru. Tailored for business and leisure travellers seeking bright minimalist rooms and specialty filter coffee.', star_rating: 4.5, guest_rating: 4.6, main_image: 'assets/images/room-suite.jpg', gallery_images: ['assets/images/room-suite.jpg', 'assets/images/hero-heritage.jpg', 'assets/images/hotel-kochi.jpg'], amenities: ['Wi-Fi', 'Restaurant', 'Parking', 'Air Conditioning', 'Work Lounge', 'Fitness Studio'], check_in_time: '2:00 PM', check_out_time: '12:00 PM', is_featured: false },
+      { id: '11111111-1111-4111-8111-111111111106', name: 'Colaba Meridian Hotel', city: 'Mumbai', state: 'Maharashtra', address: '29 Arthur Bunder Road, Colaba, Mumbai 400005', description: 'A refined heritage-district hotel steps from Mumbai art galleries and the Arabian Sea promenade, blending tall shuttered windows, quiet linen interiors, and attentive concierge care.', star_rating: 5, guest_rating: 4.7, main_image: 'assets/images/hero-heritage.jpg', gallery_images: ['assets/images/hero-heritage.jpg', 'assets/images/room-suite.jpg', 'assets/images/hotel-jaipur.jpg'], amenities: ['Wi-Fi', 'Swimming Pool', 'Restaurant', 'Parking', 'Air Conditioning', 'Concierge'], check_in_time: '2:00 PM', check_out_time: '12:00 PM', is_featured: true },
+      { id: '11111111-1111-4111-8111-111111111107', name: 'Lodhi Terrace Suites', city: 'Delhi', state: 'Delhi', address: '62 Mehrauli Heritage Lane, New Delhi 110030', description: 'Sun-filled contemporary suites overlooking tree-lined gardens in South Delhi. Offering serene courtyard dining, fast connectivity, and effortless access to monuments and markets.', star_rating: 4, guest_rating: 4.5, main_image: 'assets/images/hotel-jaipur.jpg', gallery_images: ['assets/images/hotel-jaipur.jpg', 'assets/images/room-suite.jpg', 'assets/images/hero-heritage.jpg'], amenities: ['Wi-Fi', 'Restaurant', 'Parking', 'Air Conditioning', 'Garden Terrace'], check_in_time: '2:00 PM', check_out_time: '11:00 AM', is_featured: false },
+      { id: '11111111-1111-4111-8111-111111111108', name: 'Golconda Courtyard Inn', city: 'Hyderabad', state: 'Telangana', address: '88 Road No. 12, Banjara Hills, Hyderabad 500034', description: 'A modern boutique residence rooted in Deccan craft, featuring spacious teak-panelled suites, quiet rooftop dining, and warm South Indian hospitality in the heart of Banjara Hills.', star_rating: 3.5, guest_rating: 4.4, main_image: 'assets/images/hotel-kochi.jpg', gallery_images: ['assets/images/hotel-kochi.jpg', 'assets/images/room-suite.jpg', 'assets/images/hotel-goa.jpg'], amenities: ['Wi-Fi', 'Restaurant', 'Parking', 'Air Conditioning', 'Airport Shuttle'], check_in_time: '1:00 PM', check_out_time: '11:00 AM', is_featured: false },
     ];
   }
 
@@ -276,28 +107,34 @@
     if (!localStorage.getItem(DEMO_KEYS.bookings)) writeLS(DEMO_KEYS.bookings, []);
     if (!localStorage.getItem(DEMO_KEYS.users)) {
       writeLS(DEMO_KEYS.users, [
-        {
-          id: 'demo-guest-001',
-          full_name: 'Aarav Mehta (Sample Guest)',
-          email: 'guest@staynest.demo',
-          phone: '+91 98200 11223',
-          role: 'user',
-          created_at: '2026-10-01T10:00:00Z',
-        },
-        {
-          id: 'demo-admin-001',
-          full_name: 'Kavya Rao (Demo Admin)',
-          email: 'admin@staynest.demo',
-          phone: '+91 98111 44556',
-          role: 'admin',
-          created_at: '2026-09-15T09:00:00Z',
-        },
+        { id: 'demo-guest-001', full_name: 'Aarav Mehta (Sample Guest)', email: 'guest@staynest.demo', phone: '+91 98200 11223', role: 'user', created_at: '2026-10-01T10:00:00Z' },
+        { id: 'demo-admin-001', full_name: 'Kavya Rao (Demo Admin)', email: 'admin@staynest.demo', phone: '+91 98111 44556', role: 'admin', created_at: '2026-09-15T09:00:00Z' },
       ]);
     }
   }
 
   if (!isConfigured) {
     ensureDemoStore();
+  }
+
+  // 🧪 SELF-TEST: tells you in the console whether the problem is NETWORK or KEY
+  if (isConfigured) {
+    client
+      .from('hotels')
+      .select('name')
+      .limit(1)
+      .then(({ data, error }) => {
+        if (error) {
+          console.error('🔴 Supabase responded but rejected us:', error.message,
+            '→ If it says "Invalid API key", paste the key via the COPY button.');
+        } else {
+          console.log('🟢 SUCCESS: Supabase is reachable. Sample row:', data);
+        }
+      })
+      .catch((e) => {
+        console.error('🔴 Could NOT reach Supabase at all:', e.message,
+          '→ This is a NETWORK issue (DNS / firewall / Brave shields), NOT a code issue.');
+      });
   }
 
   function assetUrl(relPath) {
@@ -313,7 +150,6 @@
     return `${prefix}-${Date.now()}-${Math.random().toString(16).slice(2, 8)}`;
   }
 
-  /** Simple toast feedback helper */
   function showToast(message) {
     let wrap = document.querySelector('.toast-container');
     if (!wrap) {
@@ -329,7 +165,6 @@
     setTimeout(() => toast.remove(), 3400);
   }
 
-  /** Unified data layer (uses Supabase when configured, Demo Store otherwise). */
   const DB = {
     async listHotels() {
       if (isConfigured) {
@@ -350,10 +185,7 @@
       const rooms = readLS(DEMO_KEYS.rooms, []);
       return hotels.map((h) => {
         const hr = rooms.filter((r) => r.hotel_id === h.id);
-        return {
-          ...h,
-          min_price: hr.length ? Math.min(...hr.map((r) => Number(r.price_per_night))) : 0,
-        };
+        return { ...h, min_price: hr.length ? Math.min(...hr.map((r) => Number(r.price_per_night))) : 0 };
       });
     },
 
@@ -362,35 +194,22 @@
         const { data: hotel, error } = await client.from('hotels').select('*').eq('id', id).single();
         if (error) throw error;
         const { data: rooms, error: rErr } = await client
-          .from('rooms')
-          .select('*')
-          .eq('hotel_id', id)
-          .order('price_per_night', { ascending: true });
+          .from('rooms').select('*').eq('hotel_id', id).order('price_per_night', { ascending: true });
         if (rErr) throw rErr;
         const { data: reviews } = await client
-          .from('reviews')
-          .select('*')
-          .eq('hotel_id', id)
-          .order('created_at', { ascending: false });
+          .from('reviews').select('*').eq('hotel_id', id).order('created_at', { ascending: false });
         return { hotel, rooms: rooms || [], reviews: reviews || [] };
       }
       const hotel = readLS(DEMO_KEYS.hotels, []).find((h) => h.id === id);
       if (!hotel) return null;
-      const rooms = readLS(DEMO_KEYS.rooms, [])
-        .filter((r) => r.hotel_id === id)
-        .sort((a, b) => Number(a.price_per_night) - Number(b.price_per_night));
-      const reviews = readLS(DEMO_KEYS.reviews, [])
-        .filter((rev) => rev.hotel_id === id)
-        .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      const rooms = readLS(DEMO_KEYS.rooms, []).filter((r) => r.hotel_id === id).sort((a, b) => Number(a.price_per_night) - Number(b.price_per_night));
+      const reviews = readLS(DEMO_KEYS.reviews, []).filter((rev) => rev.hotel_id === id).sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
       return { hotel, rooms, reviews };
     },
 
     async listAllRooms() {
       if (isConfigured) {
-        const { data, error } = await client
-          .from('rooms')
-          .select('*, hotels(name, city)')
-          .order('created_at', { ascending: false });
+        const { data, error } = await client.from('rooms').select('*, hotels(name, city)').order('created_at', { ascending: false });
         if (error) throw error;
         return data || [];
       }
@@ -404,11 +223,7 @@
 
     async getRoomAvailability(roomId, checkIn, checkOut) {
       if (isConfigured) {
-        const { data, error } = await client.rpc('get_room_availability', {
-          p_room_id: roomId,
-          p_check_in: checkIn,
-          p_check_out: checkOut,
-        });
+        const { data, error } = await client.rpc('get_room_availability', { p_room_id: roomId, p_check_in: checkIn, p_check_out: checkOut });
         if (error) throw error;
         return Number(data) || 0;
       }
@@ -420,24 +235,15 @@
     async createBooking(payload) {
       if (isConfigured) {
         const { data, error } = await client.rpc('create_booking_safe', {
-          p_hotel_id: payload.hotelId,
-          p_room_id: payload.roomId,
-          p_guest_name: payload.guestName,
-          p_guest_email: payload.guestEmail,
-          p_guest_phone: payload.guestPhone,
-          p_check_in: payload.checkIn,
-          p_check_out: payload.checkOut,
-          p_guests: Number(payload.guests),
-          p_special_requests: payload.specialRequests || '',
+          p_hotel_id: payload.hotelId, p_room_id: payload.roomId, p_guest_name: payload.guestName,
+          p_guest_email: payload.guestEmail, p_guest_phone: payload.guestPhone, p_check_in: payload.checkIn,
+          p_check_out: payload.checkOut, p_guests: Number(payload.guests), p_special_requests: payload.specialRequests || '',
         });
         if (error) throw error;
         return data;
       }
-
-      // Academic Demo Mode booking with equivalent overlap & capacity validation
       const user = window.StaynestAuth ? await window.StaynestAuth.getCurrentUser() : null;
       if (!user) throw new Error('Please sign in to complete your booking.');
-
       const rooms = readLS(DEMO_KEYS.rooms, []);
       const room = rooms.find((r) => r.id === payload.roomId && r.hotel_id === payload.hotelId);
       const V = window.StaynestValidation;
@@ -446,32 +252,16 @@
         const firstErr = Object.values(check.errors)[0];
         throw new Error(firstErr || 'Please fix the highlighted fields.');
       }
-
       const bookings = readLS(DEMO_KEYS.bookings, []);
       const available = V.computeAvailableRooms(room, bookings, payload.checkIn, payload.checkOut);
-      if (available <= 0) {
-        throw new Error('No rooms of this type are available for the selected dates.');
-      }
-
+      if (available <= 0) throw new Error('No rooms of this type are available for the selected dates.');
       const { nights, total } = V.calculateBookingTotal(room.price_per_night, payload.checkIn, payload.checkOut);
       const record = {
-        id: genId('bkg'),
-        booking_reference: V.generateBookingRef(),
-        user_id: user.id,
-        hotel_id: payload.hotelId,
-        room_id: payload.roomId,
-        guest_name: payload.guestName.trim(),
-        guest_email: payload.guestEmail.trim().toLowerCase(),
-        guest_phone: payload.guestPhone.trim(),
-        special_requests: (payload.specialRequests || '').trim(),
-        check_in: payload.checkIn,
-        check_out: payload.checkOut,
-        guests: Number(payload.guests),
-        nights,
-        total_price: total,
-        booking_status: 'Confirmed',
-        payment_status: 'Simulated Paid',
-        created_at: new Date().toISOString(),
+        id: genId('bkg'), booking_reference: V.generateBookingRef(), user_id: user.id, hotel_id: payload.hotelId,
+        room_id: payload.roomId, guest_name: payload.guestName.trim(), guest_email: payload.guestEmail.trim().toLowerCase(),
+        guest_phone: payload.guestPhone.trim(), special_requests: (payload.specialRequests || '').trim(),
+        check_in: payload.checkIn, check_out: payload.checkOut, guests: Number(payload.guests), nights,
+        total_price: total, booking_status: 'Confirmed', payment_status: 'Simulated Paid', created_at: new Date().toISOString(),
       };
       bookings.unshift(record);
       writeLS(DEMO_KEYS.bookings, bookings);
@@ -483,20 +273,15 @@
         const { data, error } = await client
           .from('bookings')
           .select('*, hotels(name, city, main_image), rooms(room_name, price_per_night)')
-          .eq('user_id', userId)
-          .order('created_at', { ascending: false });
+          .eq('user_id', userId).order('created_at', { ascending: false });
         if (error) throw error;
         return data || [];
       }
       const hotels = readLS(DEMO_KEYS.hotels, []);
       const rooms = readLS(DEMO_KEYS.rooms, []);
-      return readLS(DEMO_KEYS.bookings, [])
-        .filter((b) => b.user_id === userId)
-        .map((b) => ({
-          ...b,
-          hotels: hotels.find((h) => h.id === b.hotel_id) || null,
-          rooms: rooms.find((r) => r.id === b.room_id) || null,
-        }));
+      return readLS(DEMO_KEYS.bookings, []).filter((b) => b.user_id === userId).map((b) => ({
+        ...b, hotels: hotels.find((h) => h.id === b.hotel_id) || null, rooms: rooms.find((r) => r.id === b.room_id) || null,
+      }));
     },
 
     async getBookingByRef(ref, userId) {
@@ -504,39 +289,27 @@
         const { data, error } = await client
           .from('bookings')
           .select('*, hotels(name, city, address, check_in_time, check_out_time), rooms(room_name, price_per_night)')
-          .eq('booking_reference', ref)
-          .eq('user_id', userId)
-          .single();
+          .eq('booking_reference', ref).eq('user_id', userId).single();
         if (error) throw error;
         return data;
       }
       const hotels = readLS(DEMO_KEYS.hotels, []);
       const rooms = readLS(DEMO_KEYS.rooms, []);
-      const b = readLS(DEMO_KEYS.bookings, []).find(
-        (item) => item.booking_reference === ref && item.user_id === userId
-      );
+      const b = readLS(DEMO_KEYS.bookings, []).find((item) => item.booking_reference === ref && item.user_id === userId);
       if (!b) return null;
-      return {
-        ...b,
-        hotels: hotels.find((h) => h.id === b.hotel_id) || null,
-        rooms: rooms.find((r) => r.id === b.room_id) || null,
-      };
+      return { ...b, hotels: hotels.find((h) => h.id === b.hotel_id) || null, rooms: rooms.find((r) => r.id === b.room_id) || null };
     },
 
     async cancelBooking(bookingId) {
       if (isConfigured) {
-        const { data, error } = await client.rpc('cancel_booking_safe', {
-          p_booking_id: bookingId,
-        });
+        const { data, error } = await client.rpc('cancel_booking_safe', { p_booking_id: bookingId });
         if (error) throw error;
         return data;
       }
       const bookings = readLS(DEMO_KEYS.bookings, []);
       const idx = bookings.findIndex((b) => b.id === bookingId);
       if (idx === -1) throw new Error('Booking not found.');
-      if (bookings[idx].booking_status === 'Cancelled') {
-        throw new Error('This booking has already been cancelled.');
-      }
+      if (bookings[idx].booking_status === 'Cancelled') throw new Error('This booking has already been cancelled.');
       bookings[idx].booking_status = 'Cancelled';
       bookings[idx].payment_status = 'Refunded (Simulated)';
       writeLS(DEMO_KEYS.bookings, bookings);
@@ -547,36 +320,18 @@
       if (isConfigured) {
         const { data, error } = await client
           .from('reviews')
-          .insert({
-            hotel_id: hotelId,
-            user_id: user.id,
-            reviewer_name: user.full_name,
-            rating: Number(rating),
-            comment: comment.trim(),
-            is_sample: false,
-          })
-          .select()
-          .single();
+          .insert({ hotel_id: hotelId, user_id: user.id, reviewer_name: user.full_name, rating: Number(rating), comment: comment.trim(), is_sample: false })
+          .select().single();
         if (error) throw error;
         return data;
       }
       const reviews = readLS(DEMO_KEYS.reviews, []);
-      const rev = {
-        id: genId('rev'),
-        hotel_id: hotelId,
-        user_id: user.id,
-        reviewer_name: user.full_name,
-        rating: Number(rating),
-        comment: comment.trim(),
-        is_sample: false,
-        created_at: new Date().toISOString(),
-      };
+      const rev = { id: genId('rev'), hotel_id: hotelId, user_id: user.id, reviewer_name: user.full_name, rating: Number(rating), comment: comment.trim(), is_sample: false, created_at: new Date().toISOString() };
       reviews.unshift(rev);
       writeLS(DEMO_KEYS.reviews, reviews);
       return rev;
     },
 
-    // --- Admin Operations ---
     async listAllBookings() {
       if (isConfigured) {
         const { data, error } = await client
@@ -589,9 +344,7 @@
       const hotels = readLS(DEMO_KEYS.hotels, []);
       const rooms = readLS(DEMO_KEYS.rooms, []);
       return readLS(DEMO_KEYS.bookings, []).map((b) => ({
-        ...b,
-        hotels: hotels.find((h) => h.id === b.hotel_id) || null,
-        rooms: rooms.find((r) => r.id === b.room_id) || null,
+        ...b, hotels: hotels.find((h) => h.id === b.hotel_id) || null, rooms: rooms.find((r) => r.id === b.room_id) || null,
       }));
     },
 
@@ -626,15 +379,7 @@
         writeLS(DEMO_KEYS.hotels, hotels);
         return hotels[idx];
       }
-      const created = {
-        id: genId('htl'),
-        guest_rating: 4.5,
-        gallery_images: [hotelData.main_image],
-        is_featured: false,
-        check_in_time: '2:00 PM',
-        check_out_time: '11:00 AM',
-        ...hotelData,
-      };
+      const created = { id: genId('htl'), guest_rating: 4.5, gallery_images: [hotelData.main_image], is_featured: false, check_in_time: '2:00 PM', check_out_time: '11:00 AM', ...hotelData };
       hotels.unshift(created);
       writeLS(DEMO_KEYS.hotels, hotels);
       return created;
@@ -687,19 +432,12 @@
     },
 
     async updateBookingStatus(bookingId, newStatus) {
-      if (!['Pending', 'Confirmed', 'Cancelled'].includes(newStatus)) {
-        throw new Error('Invalid booking status.');
-      }
+      if (!['Pending', 'Confirmed', 'Cancelled'].includes(newStatus)) throw new Error('Invalid booking status.');
       if (isConfigured) {
         const { data, error } = await client
           .from('bookings')
-          .update({
-            booking_status: newStatus,
-            payment_status: newStatus === 'Cancelled' ? 'Refunded (Simulated)' : 'Simulated Paid',
-          })
-          .eq('id', bookingId)
-          .select()
-          .single();
+          .update({ booking_status: newStatus, payment_status: newStatus === 'Cancelled' ? 'Refunded (Simulated)' : 'Simulated Paid' })
+          .eq('id', bookingId).select().single();
         if (error) throw error;
         return data;
       }
@@ -714,15 +452,6 @@
   };
 
   window.StaynestApp = {
-    isConfigured,
-    client,
-    BASE,
-    DEMO_KEYS,
-    assetUrl,
-    readLS,
-    writeLS,
-    genId,
-    showToast,
-    DB,
+    isConfigured, client, BASE, DEMO_KEYS, assetUrl, readLS, writeLS, genId, showToast, DB,
   };
 })(window);
