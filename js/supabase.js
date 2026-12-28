@@ -7,8 +7,8 @@
 
   // ✅ CONFIGURATION — use the COPY button in Supabase for the key (do NOT type it)
   const SUPABASE_CONFIG = {
-    url: 'https://xcfrnycqjwvekpiyfnfpe.supabase.co',
-    anonKey: 'sb_publishable_bvGFci6MomoOdreQy5CarQ_hSrw5-jJ', // 👈 click 📋 in Supabase > Settings > API, paste between the quotes
+    url: 'https://ajqahueszhrikwjxkrxx.supabase.co',
+    anonKey: 'sb_publishable_uFGWRwCd01oqFHd2DYHvlA_grzsf-x5', // 👈 click 📋 in Supabase > Settings > API, paste between the quotes
   };
 
   // Debug log — check this in the browser console (F12)
